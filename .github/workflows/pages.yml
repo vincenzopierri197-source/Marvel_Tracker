@@ -63,6 +63,9 @@ jobs:
           fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      # Avoid "Re-run failed jobs" after an artifact upload: Pages artifacts
+      # from earlier attempts remain attached to the same run and cause duplicates.
+      # Start a fresh workflow run instead.
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
